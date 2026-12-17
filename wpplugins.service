@@ -1,0 +1,12 @@
+[Unit]
+Description=WP Plugin Health MCP server
+After=network.target
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/gigs/wpplugins
+ExecStart=/usr/bin/python3 -B /opt/gigs/wpplugins/server.py
+Restart=always
+MemoryMax=300M
+TasksMax=80
+[Install]
+WantedBy=multi-user.target

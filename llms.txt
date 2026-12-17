@@ -1,0 +1,5 @@
+# WP Plugin Health MCP
+> Free remote MCP server that rates WordPress.org plugins 0-100 for abandonment and compatibility risk.
+- Endpoint (streamable HTTP): https://wpplugins.marginnotes.me/mcp
+- Tools: plugin_health, audit_plugins, find_alternatives, find_neglected
+- Source: https://github.com/wiks-sq/wp-plugin-health-mcp

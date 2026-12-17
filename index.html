@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WP Plugin Health: ask your AI if a WordPress plugin is safe to install (MCP server)</title>
+<meta name="description" content="Free remote MCP server that rates WordPress.org plugins 0-100 for abandonment and compatibility risk, audits a plugin list and finds maintained alternatives.">
+<link rel="canonical" href="https://wpplugins.marginnotes.me/">
+<script defer src="https://stats.marginnotes.me/script.js" data-website-id="a6396e19-621c-4fde-9de3-cf0a4b981079"></script>
+<style>
+:root{--bg:#f7f6f1;--ink:#15211c;--mute:#55625c;--line:#e1ded3;--card:#fff;--acc:#0b5c9e;--term:#131c18}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 24px}
+a{color:var(--acc)}a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{padding:24px 0;font-weight:600}
+h1{font:600 46px/1.12 Georgia,serif;letter-spacing:-.015em;max-width:14em}
+h2{font:600 28px/1.2 Georgia,serif;margin-bottom:16px}
+.lead{font-size:18px;color:var(--mute);margin:20px 0 28px;max-width:34em}
+.hero{padding-top:32px;padding-bottom:64px}
+pre,code{font:13px/1.7 ui-monospace,Menlo,monospace}
+.cmd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto}
+.term pre{white-space:pre-wrap;overflow-wrap:anywhere}.term{background:var(--term);color:#dbe5df;border-radius:14px;padding:24px;margin-top:28px;overflow-x:auto}
+.term .q{color:#fff;font-weight:700}.term .f{color:#ff9d92}.term .p{color:#7be0a6}
+section{border-top:1px solid var(--line);padding:56px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font-size:15px;font-family:ui-monospace,Menlo,monospace;margin-bottom:6px}
+.card p{color:var(--mute);font-size:14px}
+footer{padding:32px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:34px}}
+</style></head><body>
+<header><div class="w">WP Plugin Health</div></header>
+<main>
+<div class="w hero">
+<h1>Is this WordPress plugin still maintained?</h1>
+<p class="lead">A free MCP server for Claude, Cursor and VS Code. It scores any WordPress.org plugin from 0 to 100 on abandonment and compatibility risk, so your AI stops recommending dead plugins.</p>
+<div class="cmd"><code>claude mcp add --transport http wp-plugin-health https://wpplugins.marginnotes.me/mcp</code></div>
+<div class="term"><pre><span class="q">&gt; Audit these plugins: akismet, q2w3-fixed-widget, async-javascript</span>
+
+# Plugin audit: 3 plugins, 2 at risk (worst first)
+<span class="f">- async-javascript: AT RISK (27/100), 60,000+ installs, updated 2023-06-22</span>
+<span class="f">- q2w3-fixed-widget: AT RISK (30/100), 70,000+ installs, updated 2023-03-30</span>
+<span class="p">- akismet: HEALTHY (100/100), 5,000,000+ installs, updated 2026-12-08</span></pre></div>
+</div>
+<section><div class="w"><h2>Four tools</h2><div class="grid">
+<div class="card"><h3>plugin_health</h3><p>One plugin: score, last update, tested-up-to vs current WordPress, support activity, rating.</p></div>
+<div class="card"><h3>audit_plugins</h3><p>Paste the output of <code>wp plugin list</code>: up to 25 slugs ranked worst-first.</p></div>
+<div class="card"><h3>find_alternatives</h3><p>Search a feature and get the top 20 results ranked by health, not just popularity.</p></div>
+<div class="card"><h3>find_neglected</h3><p>Popular but neglected plugins for a keyword: replacement opportunities for developers.</p></div>
+</div></div></section>
+<section><div class="w"><h2>How the score works</h2>
+<p style="max-width:40em;color:#55625c">Starts at 100. Subtracts for age of the last update (over 6, 12 and 24 months), for being tested only on older WordPress versions, for unanswered support threads and for low ratings. Data comes live from the public WordPress.org API. Free, no sign-up, 300 calls a day per client. Source code on <a href="https://github.com/wiks-sq/wp-plugin-health-mcp">GitHub</a>.</p></div></section>
+</main>
+<footer><div class="w">Endpoint: <code>https://wpplugins.marginnotes.me/mcp</code> (streamable HTTP). Not affiliated with WordPress.org.</div></footer>
+</body></html>

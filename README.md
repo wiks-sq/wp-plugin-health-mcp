@@ -1,5 +1,7 @@
 # WP Plugin Health: MCP server for WordPress.org plugin risk
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-wiks-sq-wp-plugin-health-mcp-55c6b563/badge.svg)](https://www.tensorblock.co/mcp/servers/github-wiks-sq-wp-plugin-health-mcp-55c6b563)
+
 Ask your AI assistant whether a WordPress plugin is still maintained before you install or recommend it. Scores plugins 0-100 using live data from the public WordPress.org API.
 
 **Endpoint (streamable HTTP):** `https://wpplugins.marginnotes.me/mcp` · [Website](https://wpplugins.marginnotes.me/) · free, no account, 300 calls/day per client

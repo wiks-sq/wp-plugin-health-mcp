@@ -20,3 +20,7 @@ Cursor (`mcp.json`): `{"mcpServers":{"wp-plugin-health":{"url":"https://wpplugin
 Example: *"Run audit_plugins on every plugin in this site and suggest maintained replacements for any at risk."*
 
 Score: starts at 100; deducts for last update older than 6/12/24 months, tested only on older WordPress, low support resolution, low rating. Stdlib Python, no dependencies: `PORT=8103 python3 server.py`. MIT license. Not affiliated with WordPress.org.
+
+---
+
+Free and open source. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/wikssq) ☕
